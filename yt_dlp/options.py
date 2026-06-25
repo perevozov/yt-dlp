@@ -1265,6 +1265,10 @@ def create_parser():
             'Implies --quiet. Implies --simulate unless --no-simulate or later stages of WHEN are used. '
             'This option can be used multiple times'))
     verbosity.add_option(
+        '--print-files',
+        action='store_true', dest='print_files', default=False,
+        help='Print a list of all created/modified files to stdout')
+    verbosity.add_option(
         '--print-to-file',
         metavar='[WHEN:]TEMPLATE FILE', dest='print_to_file', nargs=2, **when_prefix('video'),
         help=(

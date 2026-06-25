@@ -242,6 +242,7 @@ class YoutubeDL:
                        For compatibility, a single list is also accepted
     print_to_file:     A dict with keys WHEN (same as forceprint) mapped to
                        a list of tuples with (template, filename)
+    print_files:       Print list of created files to stdout
     forcejson:         Force printing info_dict as JSON.
     dump_single_json:  Force printing the info_dict of the whole playlist
                        (or video) as a single JSON line.
@@ -3280,6 +3281,18 @@ class YoutubeDL:
         if self.params.get('forcejson'):
             self.to_stdout(json.dumps(self.sanitize_info(info_dict)))
 
+    def _print_files(self, info_dict):
+        if info_dict.get('filepath'):
+            self.to_stdout(f'video:{info_dict["filepath"]}')
+        if info_dict.get('infojson_filename'):
+            self.to_stdout(f'infojson:{info_dict["infojson_filename"]}')
+        for sub in (info_dict.get('requested_subtitles') or {}).values():
+            if sub.get('filepath'):
+                self.to_stdout(f'subtitle:{sub["filepath"]}')
+        for thumb in (info_dict.get('thumbnails') or []):
+            if thumb.get('filepath'):
+                self.to_stdout(f'thumbnail:{thumb["filepath"]}')
+
     def dl(self, name, info, subtitle=False, test=False):
         if not info.get('url'):
             self.raise_no_formats(info, True)
@@ -3665,6 +3678,9 @@ class YoutubeDL:
                     self.report_error(f'post hooks: {err}')
                     return
                 info_dict['__write_download_archive'] = True
+
+        if self.params.get('print_files'):
+            self._print_files(info_dict)
 
         assert info_dict is original_infodict  # Make sure the info_dict was modified in-place
         if self.params.get('force_write_download_archive'):

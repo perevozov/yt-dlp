@@ -811,6 +811,7 @@ def parse_options(argv=None):
         'forceformat': opts.getformat,
         'forceprint': opts.forceprint,
         'print_to_file': opts.print_to_file,
+        'print_files': opts.print_files,
         'forcejson': opts.dumpjson or opts.print_json,
         'dump_single_json': opts.dump_single_json,
         'force_write_download_archive': opts.force_write_download_archive,
